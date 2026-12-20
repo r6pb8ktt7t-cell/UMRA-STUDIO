@@ -1,8 +1,7 @@
-
 name: Telegram notification
 
 on:
-workflow_dispatch:
+  workflow_dispatch:
   workflow_run:
     workflows:
       - "pages build and deployment"
@@ -11,9 +10,9 @@ workflow_dispatch:
 
 jobs:
   notify:
-    if:if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
- == 'success' }}
+
     steps:
       - name: Send Telegram message
         env:
